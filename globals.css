@@ -1,0 +1,114 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Gold Palette */
+  --gold-100: #FFF8E7;
+  --gold-300: #E8C96A;
+  --gold-500: #C9A84C;
+  --gold-700: #7A5F2A;
+  --gold-900: #2D2010;
+
+  /* Emerald Palette */
+  --emerald-100: #E8F5EE;
+  --emerald-400: #22A870;
+  --emerald-600: #1A6B4A;
+  --emerald-900: #040F08;
+
+  /* Void Backgrounds */
+  --bg-void:    #030507;
+  --bg-deep:    #060A0D;
+  --bg-surface: #0B1018;
+  --bg-card:    #101820;
+  --bg-card-2:  #141E2A;
+  --bg-elevated:#1A2535;
+
+  /* Typography */
+  --text-primary:   #F0EAD6;
+  --text-secondary: #8A9BB0;
+  --text-muted:     #4A5568;
+  --text-gold:      #C9A84C;
+  --text-emerald:   #22A870;
+
+  /* Borders */
+  --border-default: rgba(255,255,255,0.07);
+  --border-gold:    rgba(201,168,76,0.25);
+  --border-emerald: rgba(26,107,74,0.3);
+  --border-active:  rgba(201,168,76,0.6);
+
+  /* Glows */
+  --glow-gold:    0 0 24px rgba(201,168,76,0.25);
+  --glow-emerald: 0 0 24px rgba(26,107,74,0.3);
+  --glow-gold-lg: 0 0 60px rgba(201,168,76,0.15);
+}
+
+@layer utilities {
+  .clip-shimmer {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* Animations */
+@keyframes shimmer-reveal {
+  from { clip-path: inset(0 100% 0 0); opacity: 0; }
+  to   { clip-path: inset(0 0% 0 0);   opacity: 1; }
+}
+
+@keyframes float-up {
+  from { transform: translateY(12px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(201,168,76,0.2); }
+  50%      { box-shadow: 0 0 28px rgba(201,168,76,0.5), 0 0 60px rgba(201,168,76,0.15); }
+}
+
+@keyframes typewriter-cursor {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+
+@keyframes orbit-ring {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes particle-drift {
+  0%   { transform: translateY(0px) translateX(0px); opacity: 0; }
+  10%  { opacity: 0.6; }
+  90%  { opacity: 0.3; }
+  100% { transform: translateY(-80px) translateX(20px); opacity: 0; }
+}
+
+@keyframes slide-in-rtl {
+  from { transform: translateX(24px); opacity: 0; }
+  to   { transform: translateX(0);    opacity: 1; }
+}
+
+@keyframes bloom-bar-fill {
+  from { width: 0%; }
+  to   { width: var(--target-width); }
+}
+
+@keyframes ai-thinking-1 { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+@keyframes ai-thinking-2 { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+@keyframes ai-thinking-3 { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+
+@keyframes score-reveal {
+  from { transform: scale(0.8); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: 'Tajawal', sans-serif;
+  overflow-x: hidden;
+}
+
+h1,h2,h3,h4,h5,h6 {
+  font-family: 'Cairo', sans-serif;
+}

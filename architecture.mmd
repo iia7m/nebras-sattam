@@ -1,0 +1,65 @@
+```mermaid
+graph TD
+    %% Styling
+    classDef client fill:#101820,stroke:#C9A84C,stroke-width:2px,color:#F0EAD6;
+    classDef api fill:#0B1018,stroke:#22A870,stroke-width:2px,color:#F0EAD6;
+    classDef llm fill:#1A2535,stroke:#4A5568,stroke-width:2px,color:#F0EAD6;
+    classDef db fill:#2D2010,stroke:#E8C96A,stroke-width:2px,color:#F0EAD6;
+
+    %% Client Layer
+    Client[React 18 + SSE Streaming]:::client
+
+    %% API Layer (FastAPI)
+    subgraph FastAPI Core Backend
+        API[FastAPI Router]:::api
+        Auth[JWT Auth Layer]:::api
+        Hallucination[Hallucination Guard]:::api
+    end
+
+    %% RAG Pipeline
+    subgraph RAG & Orchestration (LangChain)
+        LCEL[LangChain Expression Language]:::api
+        Semantic[Semantic Chunking & Metadata]:::api
+    end
+
+    %% AI & Embedding
+    subgraph Google AI
+        Gemini[Gemini 2.5 Pro + Tools]:::llm
+        Emb[Google text-embedding-004]:::llm
+    end
+
+    %% Databases & Storage
+    subgraph Data Persistence
+        PG[(PostgreSQL + pgvector)]:::db
+        Chroma[(ChromaDB - Vectors)]:::db
+        Redis[(Redis - Cache/Celery)]:::db
+        MinIO[(MinIO - PDF Storage)]:::db
+    end
+
+    %% Microservices
+    YT[FastAPI YouTube Mapper]:::api
+    LF[Langfuse Observability]:::api
+
+    %% Flows
+    Client -->|SSE Request| API
+    API --> Auth
+    Auth --> LCEL
+    
+    %% Ingestion Flow
+    DocUpload[PDF/PPTX Upload] --> MinIO
+    MinIO -->|Celery Worker| Semantic
+    Semantic --> Emb
+    Emb --> Chroma
+
+    %% Reasoning Flow
+    LCEL --> Hallucination
+    Hallucination -->|Safe| Gemini
+    Gemini <--> LCEL
+    LCEL <-->|MMR Retrieval| Chroma
+    LCEL <-->|SQL Queries| PG
+    API <--> Redis
+
+    %% Features Setup
+    Gemini -.->|Function Call| YT
+    Gemini -.->|Logs| LF
+```
